@@ -81,32 +81,8 @@
   font-size: 22px;
 }
 
-.tabs {
-  height: 48px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: center;
-  background: #edf5fd;
-  border-bottom: 1px solid #e2eaf3;
-}
-
-.tabs a {
-  height: 100%;
-  color: #86a0c4;
-  display: grid;
-  place-items: center;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.tabs a.active {
-  color: #1577f8;
-  box-shadow: inset 0 -2px #1577f8;
-}
-
 .chat-list {
-  height: calc(100vh - 238px);
+  height: calc(100vh - 162px);
   min-height: 390px;
   padding: 4px 10px 86px 18px;
   box-sizing: border-box;
@@ -189,7 +165,7 @@
 .compose-button {
   position: absolute;
   right: 18px;
-  bottom: 90px;
+  bottom: 76px;
   width: 48px;
   height: 48px;
   border: 0;
@@ -211,11 +187,11 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 72px;
+  height: 68px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   background: #edf5fd;
-  border-top: 1px solid #e3ebf5;
+  border-top: 0;
 }
 
 .bottom-nav button,
@@ -229,17 +205,17 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .bottom-nav a.active {
   color: #1577f8;
-  border-bottom: 3px solid #1577f8;
+  border-bottom: 0;
 }
 
 .bottom-nav ion-icon {
-  font-size: 22px;
+  font-size: 20px;
 }
 
 @media (min-width: 600px) {
@@ -258,6 +234,6 @@
   }
 
   .compose-button {
-    bottom: 90px;
+    bottom: 76px;
   }
 }
