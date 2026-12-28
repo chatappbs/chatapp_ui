@@ -1,10 +1,64 @@
-<div class="login">
-    <ion-item class="custom-input">
-        <ion-icon name="person-outline" slot="start" aria-hidden="true"></ion-icon>
-        <ion-input placeholder="Email or Phone Number" type="text"></ion-input>
-    </ion-item>
-    <ion-item class="custom-input">
-        <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true"></ion-icon>
-        <ion-input placeholder="Password" type="password"></ion-input>
-    </ion-item>
-</div>
+<main class="login-page">
+  <section class="login-card" aria-label="Login">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <h1>ChatConnect</h1>
+      <p>Welcome back!</p>
+    </div>
+
+    <div class="form">
+      <ion-item class="custom-input" lines="none">
+        <ion-icon
+          src="assets/icon/person-outline.svg"
+          slot="start"
+          aria-hidden="true"
+        ></ion-icon>
+        <ion-input
+          placeholder="Email or Phone Number"
+          type="text"
+          aria-label="Email or Phone Number"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-input" lines="none">
+        <ion-icon
+          src="assets/icon/lock-closed-outline.svg"
+          slot="start"
+          aria-hidden="true"
+        ></ion-icon>
+        <ion-input
+          placeholder="Password"
+          [type]="passwordVisible ? 'text' : 'password'"
+          aria-label="Password"
+        ></ion-input>
+        <ion-button
+          fill="clear"
+          slot="end"
+          class="visibility-button"
+          aria-label="Toggle password visibility"
+          (click)="togglePasswordVisibility()"
+        >
+          <ion-icon
+            [name]="passwordVisible ? 'eye-off-outline' : 'eye-outline'"
+            aria-hidden="true"
+          ></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-button expand="block" class="login-button">
+        Login
+      </ion-button>
+
+      <div class="divider"><span>or</span></div>
+
+      <ion-button expand="block" fill="outline" class="google-button">
+        <ion-icon name="logo-google" slot="start" aria-hidden="true"></ion-icon>
+        Continue with Google
+      </ion-button>
+    </div>
+
+    <p class="signup">
+      Don't have an account? <a href="#">Sign Up</a>
+    </p>
+  </section>
+</main>

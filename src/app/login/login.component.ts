@@ -1,13 +1,16 @@
 import { Component } from '@angular/core';
-import { IonInput, IonItem, IonIcon } from '@ionic/angular';
+import { IonButton, IonIcon, IonInput, IonItem } from '@ionic/angular';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
-  imports: [IonIcon, IonItem, IonInput],
+  imports: [IonButton, IonIcon, IonItem, IonInput],
 })
 export class LoginComponent {
-  constructor() {}
+  passwordVisible = false;
 
+  togglePasswordVisibility(): void {
+    this.passwordVisible = !this.passwordVisible;
+  }
 }
