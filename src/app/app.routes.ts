@@ -25,17 +25,16 @@ export const routes: Routes = [
   {
     path: 'status',
     component: StatusComponent,
+    canActivate: [authGuard],
   },
   {
     path: 'individual-chat/:name',
     component: IndividualChatComponent,
+    canActivate: [authGuard],
   },
   {
     path: 'calls-list',
     component: CallsListComponent,
-  },
-  {
-    path: 'tabs',
-    loadChildren: () => import('./tabs/tabs.routes').then((m) => m.routes),
-  },
+    canActivate: [authGuard],
+  }
 ];
