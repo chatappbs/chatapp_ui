@@ -23,12 +23,6 @@
       </div>
     </header>
 
-    <nav class="tabs" aria-label="Message categories">
-      <a routerLink="/chatdashboard" class="active">Chats</a>
-      <a routerLink="/status">Status</a>
-      <a routerLink="/calls-list">Calls</a>
-    </nav>
-
     <div class="chat-list">
       @for (chat of chats; track chat.name) {
         <article
@@ -77,11 +71,11 @@
 
     <nav class="bottom-nav" aria-label="Main navigation">
       <a routerLink="/chatdashboard" class="active">
-        <ion-icon name="chatbubble-outline"></ion-icon>
+        <ion-icon name="chatbubble"></ion-icon>
         <span>Chats</span>
       </a>
       <a routerLink="/status">
-        <ion-icon name="radio-outline"></ion-icon>
+        <ion-icon name="time-outline"></ion-icon>
         <span>Status</span>
       </a>
       <a routerLink="/calls-list">
