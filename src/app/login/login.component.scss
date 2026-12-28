@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  min-height: 100%;
+  background:white;
+}
+
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(320px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-top: 48px;
+}
+
+.custom-input {
+  --background: white;
+  --border-width: 0;
+  --inner-border-width: 0;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --min-height: 56px;
+
+  border: 1px solid #dce6f1;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgb(31 54 77 / 8%);
+}
+
+ion-icon {
+  color: #64748b;
+  font-size: 20px;
+  margin-right: 12px;
+}
+
+ion-input {
+  --background: white;
+  --color: #1f2937;
+  --placeholder-color: #94a3b8;
+  --placeholder-opacity: 1;
+}

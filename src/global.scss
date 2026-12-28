@@ -37,23 +37,11 @@
 @import '@ionic/angular/css/palettes/dark.system.css';
 @import './theme/variables.scss';
 
-* {
-  background-color: $background !important;
-}
-
 ion-toolbar,
 ion-content {
   --background: #{$background};
 }
 
 .ion-page {
-  margin: 20px;
-}
-
-.custom-input {
-  input {
-    background-color: $white !important;
-    border: solid 1px $background !important;
-    border-radius: 6px;
-  }
+  padding: 25px;
 }
