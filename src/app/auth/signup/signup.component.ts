@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { IonButton, IonIcon, IonInput, IonItem } from '@ionic/angular';
 
@@ -9,9 +9,9 @@ import { IonButton, IonIcon, IonInput, IonItem } from '@ionic/angular';
   imports: [IonButton, IonIcon, IonItem, IonInput, RouterLink],
 })
 export class SignupComponent {
-  passwordVisible = false;
+  private readonly router = inject(Router);
 
-  constructor(private readonly router: Router) {}
+  passwordVisible = false;
 
   togglePasswordVisibility(): void {
     this.passwordVisible = !this.passwordVisible;

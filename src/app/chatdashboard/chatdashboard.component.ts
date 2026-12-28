@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { IonIcon } from '@ionic/angular';
 
@@ -19,7 +19,7 @@ interface Chat {
   imports: [IonIcon, RouterLink],
 })
 export class ChatdashboardComponent {
-  constructor(private readonly router: Router) {}
+  private readonly router = inject(Router);
 
   chats: Chat[] = [
     {
