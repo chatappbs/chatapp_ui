@@ -1,0 +1,67 @@
+<main class="chat-page">
+  <section class="chat-card" aria-label="Individual chat">
+    <header class="top-bar">
+      <div class="status-bar" aria-hidden="true">
+        <span>9:41</span>
+        <div class="status-icons">
+          <ion-icon name="cellular"></ion-icon>
+          <ion-icon name="wifi"></ion-icon>
+          <ion-icon name="battery-full"></ion-icon>
+        </div>
+      </div>
+
+      <div class="chat-header">
+        <a routerLink="/chatdashboard" class="back-button" aria-label="Back to chats">
+          <ion-icon name="arrow-back"></ion-icon>
+        </a>
+        <img [src]="avatar" [alt]="name" />
+        <div class="contact">
+          <h1>{{ name }}</h1>
+          <p>online</p>
+        </div>
+        <button type="button" aria-label="Call"><ion-icon name="call"></ion-icon></button>
+        <button type="button" aria-label="More options"><ion-icon name="ellipsis-vertical"></ion-icon></button>
+      </div>
+    </header>
+
+    <div class="messages" aria-label="Messages">
+      <div class="message-row incoming">
+        <div class="bubble">Hi! How are you?</div>
+        <time>1:20 PM</time>
+      </div>
+
+      <div class="message-row outgoing">
+        <div class="bubble">I'm good! <span aria-hidden="true">👍</span></div>
+        <time>1:22 PM <span class="ticks">✓✓</span></time>
+      </div>
+
+      <div class="message-row incoming">
+        <div class="bubble">Great! Let's catch up<br />this weekend?</div>
+        <time>1:23 PM</time>
+      </div>
+
+      <div class="message-row outgoing">
+        <div class="bubble">Sure! <span aria-hidden="true">👍</span></div>
+        <time>1:24 PM <span class="ticks">✓✓</span></time>
+      </div>
+
+      <div class="message-row outgoing image-row">
+        <img
+          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80"
+          alt="Beach sunset"
+        />
+        <time>1:24 PM <span class="ticks">✓✓</span></time>
+      </div>
+    </div>
+
+    <footer class="composer">
+      <button type="button" aria-label="Add emoji"><ion-icon name="happy-outline"></ion-icon></button>
+      <div class="message-input">Type a message...</div>
+      <button type="button" aria-label="Attach"><ion-icon name="attach"></ion-icon></button>
+      <button type="button" aria-label="Open camera"><ion-icon name="camera"></ion-icon></button>
+      <button type="button" class="mic-button" aria-label="Record voice message">
+        <ion-icon name="mic"></ion-icon>
+      </button>
+    </footer>
+  </section>
+</main>

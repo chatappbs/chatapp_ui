@@ -1,0 +1,58 @@
+<main class="dashboard-page">
+  <section class="dashboard-card" aria-label="Status">
+    <header class="top-bar">
+      <div class="status-bar" aria-hidden="true">
+        <span>9:41</span>
+        <div class="status-icons">
+          <ion-icon name="cellular"></ion-icon>
+          <ion-icon name="wifi"></ion-icon>
+          <ion-icon name="battery-full"></ion-icon>
+        </div>
+      </div>
+      <div class="app-bar">
+        <h1>Status</h1>
+        <div class="app-actions">
+          <button type="button" aria-label="Search"><ion-icon name="search"></ion-icon></button>
+          <button type="button" aria-label="More options"><ion-icon name="ellipsis-vertical"></ion-icon></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <article class="status-row my-status">
+        <div class="avatar-wrap">
+          <ion-icon class="my-status-icon" name="person" aria-label="My status"></ion-icon>
+          <span class="add-status"><ion-icon name="add"></ion-icon></span>
+        </div>
+        <div class="status-copy">
+          <h2>My Status</h2>
+          <p>Tap to add status update</p>
+        </div>
+      </article>
+
+      <h3>Recent updates</h3>
+      @for (status of statuses; track status.name) {
+        <article class="status-row">
+          <div class="avatar-wrap unread-status">
+            <img class="avatar" [src]="status.avatar" [alt]="status.name" />
+          </div>
+          <div class="status-copy">
+            <h2>{{ status.name }}</h2>
+            <p>{{ status.time }}</p>
+          </div>
+        </article>
+      }
+    </div>
+
+    <button type="button" class="camera-button" aria-label="Add status">
+      <ion-icon name="camera"></ion-icon>
+    </button>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a routerLink="/chatdashboard"><ion-icon name="chatbubble-outline"></ion-icon><span>Chats</span></a>
+      <a routerLink="/status" class="active"><ion-icon name="radio-outline"></ion-icon><span>Status</span></a>
+      <a routerLink="/calls-list"><ion-icon name="call"></ion-icon><span>Calls</span></a>
+      <button type="button"><ion-icon name="settings-outline"></ion-icon><span>Settings</span></button>
+    </nav>
+  </section>
+</main>

@@ -1,0 +1,95 @@
+<main class="calls-page">
+  <section class="calls-card" aria-label="Calls list">
+    <header class="top-bar">
+      <div class="status-bar" aria-hidden="true">
+        <span>9:41</span>
+        <div class="status-icons">
+          <ion-icon name="cellular"></ion-icon>
+          <ion-icon name="wifi"></ion-icon>
+          <ion-icon name="battery-full"></ion-icon>
+        </div>
+      </div>
+
+      <div class="app-bar">
+        <h1>ChatConnect</h1>
+        <div class="app-actions">
+          <button type="button" aria-label="Search"><ion-icon name="search"></ion-icon></button>
+          <button type="button" aria-label="More options"><ion-icon name="ellipsis-vertical"></ion-icon></button>
+        </div>
+      </div>
+
+      <nav class="call-tabs" aria-label="Call categories">
+        <button type="button" class="active">
+          <ion-icon name="call"></ion-icon>
+          <span>Calls</span>
+        </button>
+        <button type="button">
+          <ion-icon name="people"></ion-icon>
+          <span>Missed</span>
+        </button>
+      </nav>
+    </header>
+
+    <div class="call-list">
+      @for (call of callEntries; track call.name) {
+        <article class="call-row">
+          @if (call.avatar) {
+            <img class="avatar" [src]="call.avatar" [alt]="call.name" />
+          } @else if (call.initials === 'people') {
+            <div class="avatar icon-avatar" [style.background]="call.iconBackground">
+              <ion-icon name="people"></ion-icon>
+            </div>
+          } @else {
+            <div class="avatar initials-avatar" [style.background]="call.iconBackground">
+              {{ call.initials }}
+            </div>
+          }
+
+          <div class="call-copy">
+            <h2>{{ call.name }}</h2>
+            <p [class.missed]="call.type === 'missed'">
+              @if (call.type === 'video') {
+                <ion-icon class="video-icon" name="videocam"></ion-icon>
+              } @else if (call.type === 'incoming') {
+                <ion-icon class="incoming-icon" name="call"></ion-icon>
+              } @else if (call.type === 'outgoing') {
+                <ion-icon class="outgoing-icon" name="call"></ion-icon>
+              } @else {
+                <ion-icon class="missed-icon" name="close-circle"></ion-icon>
+              }
+              <span>{{ call.detail }}</span>
+            </p>
+          </div>
+
+          <button class="call-action" type="button" [attr.aria-label]="'Call ' + call.name">
+            <ion-icon [name]="call.type === 'video' ? 'videocam' : 'call'"></ion-icon>
+          </button>
+        </article>
+      }
+    </div>
+
+    <button type="button" class="dial-button" aria-label="Start a new call">
+      <ion-icon name="call"></ion-icon>
+      <ion-icon class="plus-icon" name="add"></ion-icon>
+    </button>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a routerLink="/chatdashboard">
+        <ion-icon name="chatbubble-outline"></ion-icon>
+        <span>Chats</span>
+      </a>
+      <a routerLink="/status">
+        <ion-icon name="radio-outline"></ion-icon>
+        <span>Status</span>
+      </a>
+      <a routerLink="/calls-list" class="active">
+        <ion-icon name="call"></ion-icon>
+        <span>Calls</span>
+      </a>
+      <a routerLink="/settings">
+        <ion-icon name="settings-outline"></ion-icon>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </section>
+</main>

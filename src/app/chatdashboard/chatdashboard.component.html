@@ -1,0 +1,97 @@
+<main class="dashboard-page">
+  <section class="dashboard-card" aria-label="Chat dashboard">
+    <header class="top-bar">
+      <div class="status-bar" aria-hidden="true">
+        <span>9:41</span>
+        <div class="status-icons">
+          <ion-icon name="cellular"></ion-icon>
+          <ion-icon name="wifi"></ion-icon>
+          <ion-icon name="battery-full"></ion-icon>
+        </div>
+      </div>
+
+      <div class="app-bar">
+        <h1>ChatConnect</h1>
+        <div class="app-actions">
+          <button type="button" aria-label="Search">
+            <ion-icon name="search"></ion-icon>
+          </button>
+          <button type="button" aria-label="More options">
+            <ion-icon name="ellipsis-vertical"></ion-icon>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Message categories">
+      <a routerLink="/chatdashboard" class="active">Chats</a>
+      <a routerLink="/status">Status</a>
+      <a routerLink="/calls-list">Calls</a>
+    </nav>
+
+    <div class="chat-list">
+      @for (chat of chats; track chat.name) {
+        <article
+          class="chat-row"
+          role="link"
+          tabindex="0"
+          (click)="openChat(chat)"
+          (keydown.enter)="openChat(chat)"
+          (keydown.space)="openChat(chat)"
+        >
+          @if (chat.avatar) {
+            <img class="avatar" [src]="chat.avatar" [alt]="chat.name" />
+          } @else {
+            <div class="avatar icon-avatar" [style.background]="chat.iconBackground">
+              <ion-icon [name]="chat.icon" aria-hidden="true"></ion-icon>
+            </div>
+          }
+
+          <div class="chat-copy">
+            <h2>{{ chat.name }}</h2>
+            <p>
+              {{ chat.message }}
+              @if (chat.name === 'Priya Sharma') {
+                <span aria-hidden="true">😊</span>
+              } @else if (chat.name === 'Family Group') {
+                <span aria-hidden="true">👨‍👩‍👧</span>
+              }
+            </p>
+          </div>
+
+          <div class="chat-meta">
+            <time>{{ chat.time }}</time>
+            @if (chat.unread) {
+              <span class="unread" [attr.aria-label]="chat.unread + ' unread messages'">
+                {{ chat.unread }}
+              </span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    <button type="button" class="compose-button" aria-label="Compose new chat">
+      <ion-icon name="create"></ion-icon>
+    </button>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a routerLink="/chatdashboard" class="active">
+        <ion-icon name="chatbubble-outline"></ion-icon>
+        <span>Chats</span>
+      </a>
+      <a routerLink="/status">
+        <ion-icon name="radio-outline"></ion-icon>
+        <span>Status</span>
+      </a>
+      <a routerLink="/calls-list">
+        <ion-icon name="call"></ion-icon>
+        <span>Calls</span>
+      </a>
+      <button type="button">
+        <ion-icon name="settings-outline"></ion-icon>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </section>
+</main>

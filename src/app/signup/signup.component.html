@@ -1,0 +1,71 @@
+<main class="signup-page">
+  <section class="signup-card" aria-label="Sign up">
+    <a class="back-button" routerLink="/login" aria-label="Back to login">
+      <ion-icon name="arrow-back" aria-hidden="true"></ion-icon>
+    </a>
+
+    <header class="signup-header">
+      <h1>Create Account</h1>
+      <p>Join ChatConnect today!</p>
+    </header>
+
+    <div class="form">
+      <ion-item class="custom-input" lines="none">
+        <ion-icon name="person" slot="start" aria-hidden="true"></ion-icon>
+        <ion-input
+          placeholder="Full Name"
+          type="text"
+          aria-label="Full Name"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-input" lines="none">
+        <ion-icon name="call" slot="start" aria-hidden="true"></ion-icon>
+        <ion-input
+          placeholder="Phone Number"
+          type="tel"
+          aria-label="Phone Number"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-input" lines="none">
+        <ion-icon name="mail" slot="start" aria-hidden="true"></ion-icon>
+        <ion-input
+          placeholder="Email Address"
+          type="email"
+          aria-label="Email Address"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-input" lines="none">
+        <ion-icon name="lock-closed" slot="start" aria-hidden="true"></ion-icon>
+        <ion-input
+          placeholder="Password"
+          [type]="passwordVisible ? 'text' : 'password'"
+          aria-label="Password"
+        ></ion-input>
+        <ion-button
+          fill="clear"
+          slot="end"
+          class="visibility-button"
+          aria-label="Toggle password visibility"
+          (click)="togglePasswordVisibility()"
+        >
+          <ion-icon
+            [name]="passwordVisible ? 'eye-off' : 'eye'"
+            aria-hidden="true"
+          ></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-button expand="block" class="signup-button" (click)="register()">
+        Sign Up
+      </ion-button>
+
+      <p class="terms">
+        By signing up, you agree to our<br />
+        <a routerLink="/terms">Terms &amp; Privacy Policy.</a>
+      </p>
+    </div>
+  </section>
+</main>
